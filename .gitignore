@@ -1,0 +1,23 @@
+# Verilator build files
+obj_dir/
+
+# Generated simulation executables
+simulation/uart_rtl_compile
+simulation/uart_tx_compile
+simulation/uart_tx_test
+
+# Generated waveform files
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# Temporary files
+*.log.tmp
+*.bak
+*~
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,19 @@
+read_liberty -lib /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+read_verilog rtl/uart_tx.v rtl/uart_rx.v rtl/uart_top.v
+
+hierarchy -check -top uart_top
+
+synth -top uart_top -flatten
+
+dfflibmap -liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+abc -liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+clean
+
+check
+
+stat -liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+write_verilog -noattr synthesis/netlist/uart_top_synth.v

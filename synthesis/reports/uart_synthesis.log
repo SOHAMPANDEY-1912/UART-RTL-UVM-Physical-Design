@@ -1,0 +1,1257 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+
+-- Executing script file `synthesis/scripts/synth_uart.ys' --
+
+1. Executing Liberty frontend: /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/uart_tx.v
+Parsing Verilog input from `rtl/uart_tx.v' to AST representation.
+Generating RTLIL representation for module `\uart_tx'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/uart_rx.v
+Parsing Verilog input from `rtl/uart_rx.v' to AST representation.
+Generating RTLIL representation for module `\uart_rx'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/uart_top.v
+Parsing Verilog input from `rtl/uart_top.v' to AST representation.
+Generating RTLIL representation for module `\uart_top'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \uart_top
+Used module:     \uart_rx
+Used module:     \uart_tx
+Parameter \CLKS_PER_BIT = 5208
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Parameter \CLKS_PER_BIT = 5208
+Generating RTLIL representation for module `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000'.
+Parameter \CLKS_PER_BIT = 5208
+
+5.3. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_tx'.
+Parameter \CLKS_PER_BIT = 5208
+Generating RTLIL representation for module `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000'.
+
+5.4. Analyzing design hierarchy..
+Top module:  \uart_top
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+
+5.5. Analyzing design hierarchy..
+Top module:  \uart_top
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Removing unused module `\uart_rx'.
+Removing unused module `\uart_tx'.
+Removed 2 unused modules.
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \uart_top
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \uart_top
+Used module:     $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Used module:     $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/uart_tx.v:25$69 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 6 switch rules as full_case in process $proc$rtl/uart_tx.v:25$69 in module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Removed 1 dead cases from process $proc$rtl/uart_rx.v:36$43 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 7 switch rules as full_case in process $proc$rtl/uart_rx.v:36$43 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Marked 1 switch rules as full_case in process $proc$rtl/uart_rx.v:26$41 in module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Removed a total of 2 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 7 redundant assignments.
+Promoted 3 assignments to connections.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~16 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+     1/7: $0\tx_done[0:0]
+     2/7: $0\tx[0:0]
+     3/7: $0\baud_count[15:0]
+     4/7: $0\data_reg[7:0]
+     5/7: $0\bit_index[2:0]
+     6/7: $0\state[1:0]
+     7/7: $0\tx_busy[0:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+     1/11: $3$lookahead\data_reg$42[7:0]$56
+     2/11: $3$bitselwrite$pos$rtl/uart_rx.v:72$40[2:0]$55
+     3/11: $2$lookahead\data_reg$42[7:0]$49
+     4/11: $2$bitselwrite$pos$rtl/uart_rx.v:72$40[2:0]$48
+     5/11: $0\rx_valid[0:0]
+     6/11: $1$lookahead\data_reg$42[7:0]$47
+     7/11: $0\baud_count[15:0]
+     8/11: $1$bitselwrite$pos$rtl/uart_rx.v:72$40[2:0]$46
+     9/11: $0\rx_data[7:0]
+    10/11: $0\bit_index[2:0]
+    11/11: $0\state[1:0]
+Creating decoders for process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:26$41'.
+     1/2: $0\rx_sync2[0:0]
+     2/2: $0\rx_sync1[0:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$287' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx_busy' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$288' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\tx_done' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$289' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\state' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$290' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\baud_count' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$291' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\bit_index' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$292' with positive edge clock.
+Creating register for signal `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\data_reg' using process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+  created $dff cell `$procdff$293' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\state' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$294' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\baud_count' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$295' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\bit_index' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$296' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\data_reg' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$297' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_data' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$298' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_valid' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$299' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$bitselwrite$pos$rtl/uart_rx.v:72$40' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$300' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$lookahead\data_reg$42' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+  created $dff cell `$procdff$301' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_sync1' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:26$41'.
+  created $dff cell `$procdff$302' with positive edge clock.
+Creating register for signal `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.\rx_sync2' using process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:26$41'.
+  created $dff cell `$procdff$303' with positive edge clock.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 7 empty switches in `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+Removing empty process `$paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_tx.v:25$69'.
+Found and cleaned up 8 empty switches in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:36$43'.
+Found and cleaned up 1 empty switch in `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:26$41'.
+Removing empty process `$paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.$proc$rtl/uart_rx.v:26$41'.
+Cleaned up 16 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+Optimizing module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~7 debug messages>
+Optimizing module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~9 debug messages>
+
+6.3. Executing CHECK pass (checking for obvious problems).
+Checking module uart_top...
+Checking module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000...
+Checking module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000...
+Found and reported 0 problems.
+
+6.4. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod\uart_tx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+Deleting now unused module $paramod\uart_rx\CLKS_PER_BIT=s32'00000000000000000001010001011000.
+<suppressed ~2 debug messages>
+
+6.5. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 15 unused cells and 89 unused wires.
+<suppressed ~16 debug messages>
+
+6.7. Executing CHECK pass (checking for obvious problems).
+Checking module uart_top...
+Found and reported 0 problems.
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 136 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 100 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+<suppressed ~108 debug messages>
+Removed a total of 36 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $flatten\receiver.$procmux$194.
+    dead port 2/2 on $mux $flatten\receiver.$procmux$174.
+    dead port 1/2 on $mux $flatten\receiver.$procmux$177.
+Removed 3 multiplexer ports.
+<suppressed ~75 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$188: { $auto$opt_reduce.cc:137:opt_pmux$307 $flatten\receiver.$procmux$175_CMP }
+    New ctrl vector for $pmux cell $flatten\transmitter.$procmux$87: { $auto$opt_reduce.cc:137:opt_pmux$309 $flatten\transmitter.$procmux$89_CMP $flatten\transmitter.$procmux$90_CMP }
+  Optimizing cells in module \uart_top.
+Performed a total of 2 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 99 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 96 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 0 unused cells and 42 unused wires.
+<suppressed ~1 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+    New ctrl vector for $pmux cell $flatten\transmitter.$procmux$98: { $auto$opt_reduce.cc:137:opt_pmux$311 $flatten\transmitter.$procmux$108_CMP }
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$218: { $auto$opt_reduce.cc:137:opt_pmux$313 $flatten\receiver.$procmux$191_CMP $flatten\receiver.$procmux$192_CMP }
+  Optimizing cells in module \uart_top.
+Performed a total of 2 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 98 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
+
+6.8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+Performed a total of 0 changes.
+
+6.8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 98 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.8.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.9. Executing FSM pass (extract and optimize FSM).
+
+6.9.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register uart_top.transmitter.state.
+Found FSM state register uart_top.receiver.state.
+
+6.9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\transmitter.state' from module `\uart_top'.
+  found $dff cell for state register: $flatten\transmitter.$procdff$290
+  root of input selection tree: $flatten\transmitter.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $flatten\transmitter.$procmux$141_CMP
+  found ctrl input: $flatten\transmitter.$procmux$103_CMP
+  found ctrl input: $flatten\transmitter.$procmux$107_CMP
+  found ctrl input: $flatten\transmitter.$procmux$108_CMP
+  found ctrl input: $flatten\transmitter.$eq$rtl/uart_tx.v:53$70_Y
+  found state code: 2'00
+  found ctrl input: $flatten\transmitter.$eq$rtl/uart_tx.v:67$74_Y
+  found state code: 2'11
+  found state code: 2'10
+  found ctrl input: \tx_start
+  found state code: 2'01
+  found ctrl output: $flatten\transmitter.$procmux$108_CMP
+  found ctrl output: $flatten\transmitter.$procmux$107_CMP
+  found ctrl output: $flatten\transmitter.$procmux$103_CMP
+  found ctrl output: $flatten\transmitter.$procmux$141_CMP
+  ctrl inputs: { $flatten\transmitter.$eq$rtl/uart_tx.v:53$70_Y $flatten\transmitter.$eq$rtl/uart_tx.v:67$74_Y \tx_start \rst }
+  ctrl outputs: { $flatten\transmitter.$0\state[1:0] $flatten\transmitter.$procmux$103_CMP $flatten\transmitter.$procmux$107_CMP $flatten\transmitter.$procmux$108_CMP $flatten\transmitter.$procmux$141_CMP }
+  transition:       2'00 4'--00 ->       2'00 6'000010
+  transition:       2'00 4'--10 ->       2'01 6'010010
+  transition:       2'00 4'---1 ->       2'00 6'000010
+  transition:       2'10 4'0--0 ->       2'10 6'101000
+  transition:       2'10 4'10-0 ->       2'10 6'101000
+  transition:       2'10 4'11-0 ->       2'11 6'111000
+  transition:       2'10 4'---1 ->       2'00 6'001000
+  transition:       2'01 4'0--0 ->       2'01 6'010100
+  transition:       2'01 4'1--0 ->       2'10 6'100100
+  transition:       2'01 4'---1 ->       2'00 6'000100
+  transition:       2'11 4'0--0 ->       2'11 6'110001
+  transition:       2'11 4'1--0 ->       2'00 6'000001
+  transition:       2'11 4'---1 ->       2'00 6'000001
+Extracting FSM `\receiver.state' from module `\uart_top'.
+  found $dff cell for state register: $flatten\receiver.$procdff$294
+  root of input selection tree: $flatten\receiver.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $flatten\receiver.$procmux$189_CMP
+  found ctrl input: $flatten\receiver.$procmux$175_CMP
+  found ctrl input: $flatten\receiver.$procmux$191_CMP
+  found ctrl input: $flatten\receiver.$procmux$192_CMP
+  found ctrl input: $flatten\receiver.$eq$rtl/uart_rx.v:70$54_Y
+  found state code: 2'00
+  found ctrl input: $flatten\receiver.$eq$rtl/uart_rx.v:74$64_Y
+  found state code: 2'11
+  found ctrl input: $flatten\receiver.$eq$rtl/uart_rx.v:57$51_Y
+  found ctrl input: \receiver.rx_sync2
+  found state code: 2'10
+  found state code: 2'01
+  found ctrl output: $flatten\receiver.$procmux$192_CMP
+  found ctrl output: $flatten\receiver.$procmux$191_CMP
+  found ctrl output: $flatten\receiver.$procmux$189_CMP
+  found ctrl output: $flatten\receiver.$procmux$175_CMP
+  ctrl inputs: { \receiver.rx_sync2 $flatten\receiver.$eq$rtl/uart_rx.v:57$51_Y $flatten\receiver.$eq$rtl/uart_rx.v:70$54_Y $flatten\receiver.$eq$rtl/uart_rx.v:74$64_Y \rst }
+  ctrl outputs: { $flatten\receiver.$0\state[1:0] $flatten\receiver.$procmux$175_CMP $flatten\receiver.$procmux$189_CMP $flatten\receiver.$procmux$191_CMP $flatten\receiver.$procmux$192_CMP }
+  transition:       2'00 5'0---0 ->       2'01 6'010001
+  transition:       2'00 5'1---0 ->       2'00 6'000001
+  transition:       2'00 5'----1 ->       2'00 6'000001
+  transition:       2'10 5'--0-0 ->       2'10 6'101000
+  transition:       2'10 5'--100 ->       2'10 6'101000
+  transition:       2'10 5'--110 ->       2'11 6'111000
+  transition:       2'10 5'----1 ->       2'00 6'001000
+  transition:       2'01 5'-0--0 ->       2'01 6'010010
+  transition:       2'01 5'01--0 ->       2'10 6'100010
+  transition:       2'01 5'11--0 ->       2'00 6'000010
+  transition:       2'01 5'----1 ->       2'00 6'000010
+  transition:       2'11 5'--0-0 ->       2'11 6'110100
+  transition:       2'11 5'--1-0 ->       2'00 6'000100
+  transition:       2'11 5'----1 ->       2'00 6'000100
+
+6.9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\receiver.state$320' from module `\uart_top'.
+Optimizing FSM `$fsm$\transmitter.state$314' from module `\uart_top'.
+
+6.9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 25 unused cells and 25 unused wires.
+<suppressed ~26 debug messages>
+
+6.9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\transmitter.state$314' from module `\uart_top'.
+  Removing unused output signal $flatten\transmitter.$0\state[1:0] [0].
+  Removing unused output signal $flatten\transmitter.$0\state[1:0] [1].
+Optimizing FSM `$fsm$\receiver.state$320' from module `\uart_top'.
+  Removing unused output signal $flatten\receiver.$0\state[1:0] [0].
+  Removing unused output signal $flatten\receiver.$0\state[1:0] [1].
+
+6.9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\transmitter.state$314' from module `\uart_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+Recoding FSM `$fsm$\receiver.state$320' from module `\uart_top' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+6.9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\transmitter.state$314' from module `uart_top':
+-------------------------------------
+
+  Information on FSM $fsm$\transmitter.state$314 (\transmitter.state):
+
+  Number of input signals:    4
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: \tx_start
+    2: $flatten\transmitter.$eq$rtl/uart_tx.v:67$74_Y
+    3: $flatten\transmitter.$eq$rtl/uart_tx.v:53$70_Y
+
+  Output signals:
+    0: $flatten\transmitter.$procmux$141_CMP
+    1: $flatten\transmitter.$procmux$108_CMP
+    2: $flatten\transmitter.$procmux$107_CMP
+    3: $flatten\transmitter.$procmux$103_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--00   ->     0 4'0010
+      1:     0 4'---1   ->     0 4'0010
+      2:     0 4'--10   ->     2 4'0010
+      3:     1 4'---1   ->     0 4'1000
+      4:     1 4'10-0   ->     1 4'1000
+      5:     1 4'0--0   ->     1 4'1000
+      6:     1 4'11-0   ->     3 4'1000
+      7:     2 4'---1   ->     0 4'0100
+      8:     2 4'1--0   ->     1 4'0100
+      9:     2 4'0--0   ->     2 4'0100
+     10:     3 4'1--0   ->     0 4'0001
+     11:     3 4'---1   ->     0 4'0001
+     12:     3 4'0--0   ->     3 4'0001
+
+-------------------------------------
+
+FSM `$fsm$\receiver.state$320' from module `uart_top':
+-------------------------------------
+
+  Information on FSM $fsm$\receiver.state$320 (\receiver.state):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: $flatten\receiver.$eq$rtl/uart_rx.v:74$64_Y
+    2: $flatten\receiver.$eq$rtl/uart_rx.v:70$54_Y
+    3: $flatten\receiver.$eq$rtl/uart_rx.v:57$51_Y
+    4: \receiver.rx_sync2
+
+  Output signals:
+    0: $flatten\receiver.$procmux$192_CMP
+    1: $flatten\receiver.$procmux$191_CMP
+    2: $flatten\receiver.$procmux$189_CMP
+    3: $flatten\receiver.$procmux$175_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'1---0   ->     0 4'0001
+      1:     0 5'----1   ->     0 4'0001
+      2:     0 5'0---0   ->     2 4'0001
+      3:     1 5'----1   ->     0 4'1000
+      4:     1 5'--100   ->     1 4'1000
+      5:     1 5'--0-0   ->     1 4'1000
+      6:     1 5'--110   ->     3 4'1000
+      7:     2 5'11--0   ->     0 4'0010
+      8:     2 5'----1   ->     0 4'0010
+      9:     2 5'01--0   ->     1 4'0010
+     10:     2 5'-0--0   ->     2 4'0010
+     11:     3 5'--1-0   ->     0 4'0100
+     12:     3 5'----1   ->     0 4'0100
+     13:     3 5'--0-0   ->     3 4'0100
+
+-------------------------------------
+
+6.9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\transmitter.state$314' from module `\uart_top'.
+Mapping FSM `$fsm$\receiver.state$320' from module `\uart_top'.
+
+6.10. Executing OPT pass (performing simple optimizations).
+
+6.10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+<suppressed ~10 debug messages>
+
+6.10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 121 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 117 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+6.10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~52 debug messages>
+
+6.10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+Performed a total of 0 changes.
+
+6.10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 117 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.10.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\transmitter.$procdff$292 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$131_Y, Q = \transmitter.bit_index, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$422 ($sdff) from module uart_top (D = $flatten\transmitter.$procmux$131_Y, Q = \transmitter.bit_index).
+Adding SRST signal on $flatten\transmitter.$procdff$291 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$98_Y, Q = \transmitter.baud_count, rval = 16'0000000000000000).
+Adding SRST signal on $flatten\transmitter.$procdff$289 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$80_Y, Q = \transmitter.tx_done, rval = 1'0).
+Adding SRST signal on $flatten\transmitter.$procdff$288 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$162_Y, Q = \transmitter.tx_busy, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$436 ($sdff) from module uart_top (D = $flatten\transmitter.$procmux$162_Y, Q = \transmitter.tx_busy).
+Adding SRST signal on $flatten\transmitter.$procdff$287 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$87_Y, Q = \transmitter.tx, rval = 1'1).
+Adding SRST signal on $flatten\transmitter.$procdff$293 ($dff) from module uart_top (D = $flatten\transmitter.$procmux$116_Y, Q = \transmitter.data_reg, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$445 ($sdff) from module uart_top (D = $flatten\transmitter.$procmux$116_Y, Q = \transmitter.data_reg).
+Adding SRST signal on $flatten\receiver.$procdff$303 ($dff) from module uart_top (D = \receiver.rx_sync1, Q = \receiver.rx_sync2, rval = 1'1).
+Adding SRST signal on $flatten\receiver.$procdff$302 ($dff) from module uart_top (D = \transmitter.tx, Q = \receiver.rx_sync1, rval = 1'1).
+Adding SRST signal on $flatten\receiver.$procdff$299 ($dff) from module uart_top (D = $flatten\receiver.$procmux$205_Y, Q = \receiver.rx_valid, rval = 1'0).
+Adding SRST signal on $flatten\receiver.$procdff$298 ($dff) from module uart_top (D = $flatten\receiver.$procmux$238_Y, Q = \receiver.rx_data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$462 ($sdff) from module uart_top (D = \receiver.data_reg, Q = \receiver.rx_data).
+Adding SRST signal on $flatten\receiver.$procdff$297 ($dff) from module uart_top (D = $flatten\receiver.$2$lookahead\data_reg$42[7:0]$49, Q = \receiver.data_reg, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$466 ($sdff) from module uart_top (D = $flatten\receiver.$2$lookahead\data_reg$42[7:0]$49, Q = \receiver.data_reg).
+Adding SRST signal on $flatten\receiver.$procdff$296 ($dff) from module uart_top (D = $flatten\receiver.$procmux$250_Y, Q = \receiver.bit_index, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$474 ($sdff) from module uart_top (D = $flatten\receiver.$procmux$250_Y, Q = \receiver.bit_index).
+Adding SRST signal on $flatten\receiver.$procdff$295 ($dff) from module uart_top (D = $flatten\receiver.$procmux$218_Y, Q = \receiver.baud_count, rval = 16'0000000000000000).
+
+6.10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 17 unused cells and 37 unused wires.
+<suppressed ~18 debug messages>
+
+6.10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+<suppressed ~5 debug messages>
+
+6.10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+6.10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+    New ctrl vector for $pmux cell $flatten\receiver.$procmux$188: \receiver.state [1]
+  Optimizing cells in module \uart_top.
+Performed a total of 1 changes.
+
+6.10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 121 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 118 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+6.10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+6.10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.10.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+6.10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+Performed a total of 0 changes.
+
+6.10.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 118 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.10.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.10.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.10.23. Finished fast OPT passes. (There is nothing left to do.)
+
+6.11. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 3) from port B of cell uart_top.$auto$fsm_map.cc:77:implement_pattern_cache$400 ($eq).
+Removed top 3 bits (of 16) from port B of cell uart_top.$flatten\transmitter.$eq$rtl/uart_tx.v:63$72 ($eq).
+Removed top 3 bits (of 16) from port B of cell uart_top.$flatten\receiver.$eq$rtl/uart_rx.v:86$67 ($eq).
+Converting cell uart_top.$flatten\receiver.$neg$rtl/uart_rx.v:72$61 ($neg) from signed to unsigned.
+Removed top 1 bits (of 4) from port A of cell uart_top.$flatten\receiver.$neg$rtl/uart_rx.v:72$61 ($neg).
+Removed top 4 bits (of 16) from port B of cell uart_top.$flatten\receiver.$eq$rtl/uart_rx.v:57$51 ($eq).
+
+6.12. Executing PEEPOPT pass (run peephole optimizers).
+
+6.13. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.14. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module uart_top:
+  creating $macc model for $flatten\transmitter.$add$rtl/uart_tx.v:57$71 ($add).
+  creating $macc model for $flatten\transmitter.$add$rtl/uart_tx.v:71$75 ($add).
+  creating $macc model for $flatten\receiver.$add$rtl/uart_rx.v:78$65 ($add).
+  creating $macc model for $flatten\receiver.$add$rtl/uart_rx.v:92$68 ($add).
+  creating $macc model for $flatten\receiver.$neg$rtl/uart_rx.v:72$61 ($neg).
+  creating $alu model for $macc $flatten\receiver.$neg$rtl/uart_rx.v:72$61.
+  creating $alu model for $macc $flatten\receiver.$add$rtl/uart_rx.v:92$68.
+  creating $alu model for $macc $flatten\receiver.$add$rtl/uart_rx.v:78$65.
+  creating $alu model for $macc $flatten\transmitter.$add$rtl/uart_tx.v:71$75.
+  creating $alu model for $macc $flatten\transmitter.$add$rtl/uart_tx.v:57$71.
+  creating $alu cell for $flatten\transmitter.$add$rtl/uart_tx.v:57$71: $auto$alumacc.cc:548:replace_alu$483
+  creating $alu cell for $flatten\transmitter.$add$rtl/uart_tx.v:71$75: $auto$alumacc.cc:548:replace_alu$486
+  creating $alu cell for $flatten\receiver.$add$rtl/uart_rx.v:78$65: $auto$alumacc.cc:548:replace_alu$489
+  creating $alu cell for $flatten\receiver.$add$rtl/uart_rx.v:92$68: $auto$alumacc.cc:548:replace_alu$492
+  creating $alu cell for $flatten\receiver.$neg$rtl/uart_rx.v:72$61: $auto$alumacc.cc:548:replace_alu$495
+  created 5 $alu and 0 $macc cells.
+
+6.15. Executing SHARE pass (SAT-based resource sharing).
+
+6.16. Executing OPT pass (performing simple optimizations).
+
+6.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 118 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+6.16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+Performed a total of 0 changes.
+
+6.16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 118 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.16.9. Finished fast OPT passes. (There is nothing left to do.)
+
+6.17. Executing MEMORY pass.
+
+6.17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+<suppressed ~17 debug messages>
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 108 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$430 ($sdff) from module uart_top (D = $flatten\transmitter.$add$rtl/uart_tx.v:57$71_Y, Q = \transmitter.baud_count, rval = 16'0000000000000000).
+
+6.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 5 unused cells and 15 unused wires.
+<suppressed ~6 debug messages>
+
+6.19.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.19.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.19.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 104 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.19.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.19.10. Finished fast OPT passes.
+
+6.20. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 104 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \uart_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~16 debug messages>
+
+6.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \uart_top.
+Performed a total of 0 changes.
+
+6.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 104 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.21.6. Executing OPT_SHARE pass.
+
+6.21.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.21.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.21.10. Finished fast OPT passes. (There is nothing left to do.)
+
+6.22. Executing TECHMAP pass (map to technology primitives).
+
+6.22.1. Executing Verilog-2005 frontend: /OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/OpenROAD-flow-scripts/tools/install/yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using template $paramod$025d767fc934a3e7d59a671de523743ebaa07759\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pmux.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$constmap:ed202111594f0a1b622ac8dc4bd7c990ea27025c$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Analyzing pattern of constant bits for this cell:
+  Constant input on bit 0 of port A: 1'1
+Creating constmapped module `$paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx'.
+
+6.22.14. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1192.
+    dead port 2/2 on $mux $procmux$1198.
+    dead port 2/2 on $mux $procmux$1204.
+Removed 3 multiplexer ports.
+<suppressed ~442 debug messages>
+
+6.22.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx.
+<suppressed ~2 debug messages>
+Removed 0 unused cells and 9 unused wires.
+Using template $paramod$constmap:aaa79bdfe7451deca7ae697c0784fd1c184bd8f2$paramod$40ccfd5a7f1418017a9af25543d0c43a198b5946\_90_shift_shiftx for cells of type $shift.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~600 debug messages>
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+<suppressed ~624 debug messages>
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 546 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 506 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Computing hashes of 505 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+<suppressed ~123 debug messages>
+Removed a total of 41 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$677 ($_SDFF_PP1_) from module uart_top (D = $auto$simplemap.cc:189:logic_reduce$918, Q = \transmitter.tx, rval = 1'1).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 27 unused cells and 428 unused wires.
+<suppressed ~28 debug messages>
+
+6.23.5. Rerunning OPT passes. (Removed registers in this run.)
+
+6.23.6. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.23.7. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 480 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.23.8. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+
+6.23.10. Finished fast OPT passes.
+
+6.24. Executing ABC pass (technology mapping using ABC).
+
+6.24.1. Extracting gate netlist of module `\uart_top' to `<abc-temp-dir>/input.blif'..
+
+6.24.1.1. Executed ABC.
+Extracted 402 gates and 476 wires to a netlist network with 73 inputs and 76 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled 0 0)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+6.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       84
+ABC RESULTS:            ANDNOT cells:       33
+ABC RESULTS:               MUX cells:       19
+ABC RESULTS:              NAND cells:       15
+ABC RESULTS:               NOR cells:       16
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:                OR cells:       11
+ABC RESULTS:             ORNOT cells:       12
+ABC RESULTS:              XNOR cells:        3
+ABC RESULTS:               XOR cells:       29
+ABC RESULTS:        internal signals:      327
+ABC RESULTS:           input signals:       73
+ABC RESULTS:          output signals:       76
+Removing temp directory.
+Removing global temp directory.
+
+6.25. Executing OPT pass (performing simple optimizations).
+
+6.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module uart_top.
+
+6.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\uart_top'.
+Computing hashes of 303 cells of `\uart_top'.
+Finding duplicate cells in `\uart_top'.
+Removed a total of 0 cells.
+
+6.25.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \uart_top..
+Removed 0 unused cells and 283 unused wires.
+<suppressed ~1 debug messages>
+
+6.25.5. Finished fast OPT passes.
+
+6.26. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `uart_top'. Setting top module to uart_top.
+
+6.26.1. Analyzing design hierarchy..
+Top module:  \uart_top
+
+6.26.2. Analyzing design hierarchy..
+Top module:  \uart_top
+Removed 0 unused modules.
+
+6.27. Printing statistics.
+
+=== uart_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      243 wires
+      355 wire bits
+       32 public wires
+      114 public wire bits
+        9 ports
+       23 port bits
+      303 cells
+       33   $_ANDNOT_
+       84   $_AND_
+        8   $_DFF_P_
+       19   $_MUX_
+       15   $_NAND_
+       16   $_NOR_
+        3   $_NOT_
+       12   $_ORNOT_
+       11   $_OR_
+       31   $_SDFFE_PP0P_
+       34   $_SDFF_PP0_
+        3   $_SDFF_PP1_
+        3   $_XNOR_
+       29   $_XOR_
+        2   $scopeinfo
+
+6.28. Executing CHECK pass (checking for obvious problems).
+Checking module uart_top...
+Found and reported 0 problems.
+
+7. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__edfxtp_1 (noninv, pins=4, area=30.03) is a direct match for cell type $_DFFE_PP_.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    \sky130_fd_sc_hd__edfxtp_1 _DFFE_PP_ (.CLK( C), .D( D), .DE( E), .Q( Q));
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+7.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+<suppressed ~24 debug messages>
+Mapping DFF cells in module `\uart_top':
+  mapped 76 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_1 cells.
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Extracting gate netlist of module `\uart_top' to `<abc-temp-dir>/input.blif'..
+
+8.1.1. Executed ABC.
+Extracted 324 gates and 410 wires to a netlist network with 84 inputs and 76 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: UC Berkeley, ABC 1.01 (compiled 0 0)
+ABC: abc 01> empty
+ABC: abc 01> source <abc-temp-dir>/abc.script
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_scl /tmp/yosys-liberty-scl-cache/yosys_merged_435ef072.scl 
+ABC: Warning: Detected 9 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+ABC: 
+ABC: YOSYS_ABC_DONE 
+
+8.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:       27
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__and4b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       15
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:        5
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nand4bb_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:       42
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nor4bb_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:        7
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:        4
+ABC RESULTS:        internal signals:      250
+ABC RESULTS:           input signals:       84
+ABC RESULTS:          output signals:       76
+Removing temp directory.
+Removing global temp directory.
+Removed 0 unused cells and 394 unused wires.
+
+9. Executing CHECK pass (checking for obvious problems).
+Checking module uart_top...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== uart_top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      271        - wires
+      353        - wire bits
+       32        - public wires
+      114        - public wire bits
+        9        - ports
+       23        - port bits
+      317 3.01E+03 cells
+        2        -   $scopeinfo
+        1    8.758   sky130_fd_sc_hd__a2111oi_0
+       12   90.086   sky130_fd_sc_hd__a211oi_1
+        2   15.014   sky130_fd_sc_hd__a21boi_0
+        3   22.522   sky130_fd_sc_hd__a21o_1
+       27   135.13   sky130_fd_sc_hd__a21oi_1
+        1    7.507   sky130_fd_sc_hd__a22oi_1
+        8   70.067   sky130_fd_sc_hd__a311oi_1
+        2   17.517   sky130_fd_sc_hd__a31o_1
+        4   25.024   sky130_fd_sc_hd__a31oi_1
+        8   50.048   sky130_fd_sc_hd__and2_0
+        4   25.024   sky130_fd_sc_hd__and3_1
+       11   96.342   sky130_fd_sc_hd__and4_1
+        2   20.019   sky130_fd_sc_hd__and4b_1
+       10   37.536   sky130_fd_sc_hd__clkinv_1
+       76 1.52E+03   sky130_fd_sc_hd__dfxtp_1
+        4   25.024   sky130_fd_sc_hd__lpflow_inputiso1p_1
+        3   18.768   sky130_fd_sc_hd__lpflow_isobufsrc_1
+        2   22.522   sky130_fd_sc_hd__mux2_1
+       15  150.144   sky130_fd_sc_hd__mux2i_1
+        9   33.782   sky130_fd_sc_hd__nand2_1
+        5    31.28   sky130_fd_sc_hd__nand2b_1
+        3   15.014   sky130_fd_sc_hd__nand3_1
+        1    7.507   sky130_fd_sc_hd__nand3b_1
+        5    31.28   sky130_fd_sc_hd__nand4_1
+        1    8.758   sky130_fd_sc_hd__nand4b_1
+        1   11.261   sky130_fd_sc_hd__nand4bb_1
+       42  157.651   sky130_fd_sc_hd__nor2_1
+       19   95.091   sky130_fd_sc_hd__nor3_1
+        2   15.014   sky130_fd_sc_hd__nor3b_1
+        3   18.768   sky130_fd_sc_hd__nor4_1
+        3   26.275   sky130_fd_sc_hd__nor4b_1
+        3   30.029   sky130_fd_sc_hd__nor4bb_1
+        2   20.019   sky130_fd_sc_hd__o211a_1
+        2   15.014   sky130_fd_sc_hd__o21a_1
+        7   35.034   sky130_fd_sc_hd__o21ai_0
+        1    6.256   sky130_fd_sc_hd__o22ai_1
+        3   22.522   sky130_fd_sc_hd__o31ai_1
+        1    8.758   sky130_fd_sc_hd__o32ai_1
+        2   12.512   sky130_fd_sc_hd__or3_1
+        1    10.01   sky130_fd_sc_hd__or4b_1
+        4   35.034   sky130_fd_sc_hd__xnor2_1
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\uart_top': 3005.382400
+     of which used for sequential elements: 1521.459200 (50.62%)
+
+11. Executing Verilog backend.
+
+11.1. Executing BMUXMAP pass.
+
+11.2. Executing DEMUXMAP pass.
+Dumping module `\uart_top'.
+
+End of script. Logfile hash: 663a50feb7, time: 1.36s, user: 0.42s, system: 0.56s, MEM: 53.49 MB peak
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 15.2.0)
+Time spent: 33% 2x abc (0 sec), 15% 1x synth (0 sec), ...

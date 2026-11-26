@@ -1,0 +1,141 @@
+UVM_INFO /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_root.svh(457) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.2
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_WARNING /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh(207) @ 0: reporter [NO_DPI_USED] We are thinking of removing support for UVM_NO_DPI.  Please try this test without it and evaluate the impact
+UVM_INFO /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh(210) @ 0: reporter [NO_DPI_TSTNAME] UVM_NO_DPI defined--getting UVM_TESTNAME directly, without DPI
+UVM_INFO @ 0: reporter [RNTST] Running test uart_test...
+UVM_INFO /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_traversal.svh(345) @ 0: reporter [UVM/COMP/NAMECHECK] This implementation of the component name checks requires DPI to be enabled
+UVM_WARNING /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_traversal.svh(314) @ 0: reporter [NO_VISIT_CHECK] Because UVM_REGEX_NO_DPI is defined, no uvm component name constraints will be checked
+UVM_INFO verification/uart_test.sv(29) @ 50000: uvm_test_top [UART_TEST] Starting UART UVM test
+UVM_INFO verification/uart_sequence.sv(33) @ 50000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x00
+UVM_INFO verification/uart_driver.sv(46) @ 70000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x00
+UVM_INFO verification/uart_monitor.sv(33) @ 1635000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x00
+UVM_INFO verification/uart_scoreboard.sv(54) @ 1635000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x00 Actual=0x00
+UVM_INFO verification/uart_sequence.sv(33) @ 1670000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xff
+UVM_INFO verification/uart_driver.sv(46) @ 1690000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xff
+UVM_INFO verification/uart_monitor.sv(33) @ 3255000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xff
+UVM_INFO verification/uart_scoreboard.sv(54) @ 3255000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xff Actual=0xff
+UVM_INFO verification/uart_sequence.sv(33) @ 3290000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x55
+UVM_INFO verification/uart_driver.sv(46) @ 3310000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x55
+UVM_INFO verification/uart_monitor.sv(33) @ 4875000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x55
+UVM_INFO verification/uart_scoreboard.sv(54) @ 4875000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x55 Actual=0x55
+UVM_INFO verification/uart_sequence.sv(33) @ 4910000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xaa
+UVM_INFO verification/uart_driver.sv(46) @ 4930000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xaa
+UVM_INFO verification/uart_monitor.sv(33) @ 6495000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xaa
+UVM_INFO verification/uart_scoreboard.sv(54) @ 6495000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xaa Actual=0xaa
+UVM_INFO verification/uart_sequence.sv(33) @ 6530000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x01
+UVM_INFO verification/uart_driver.sv(46) @ 6550000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x01
+UVM_INFO verification/uart_monitor.sv(33) @ 8115000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x01
+UVM_INFO verification/uart_scoreboard.sv(54) @ 8115000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x01 Actual=0x01
+UVM_INFO verification/uart_sequence.sv(33) @ 8150000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x80
+UVM_INFO verification/uart_driver.sv(46) @ 8170000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x80
+UVM_INFO verification/uart_monitor.sv(33) @ 9735000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x80
+UVM_INFO verification/uart_scoreboard.sv(54) @ 9735000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x80 Actual=0x80
+UVM_INFO verification/uart_sequence.sv(33) @ 9770000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x15
+UVM_INFO verification/uart_driver.sv(46) @ 9790000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x15
+UVM_INFO verification/uart_monitor.sv(33) @ 11355000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x15
+UVM_INFO verification/uart_scoreboard.sv(54) @ 11355000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x15 Actual=0x15
+UVM_INFO verification/uart_sequence.sv(33) @ 11390000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xef
+UVM_INFO verification/uart_driver.sv(46) @ 11410000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xef
+UVM_INFO verification/uart_monitor.sv(33) @ 12975000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xef
+UVM_INFO verification/uart_scoreboard.sv(54) @ 12975000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xef Actual=0xef
+UVM_INFO verification/uart_sequence.sv(33) @ 13010000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x18
+UVM_INFO verification/uart_driver.sv(46) @ 13030000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x18
+UVM_INFO verification/uart_monitor.sv(33) @ 14595000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x18
+UVM_INFO verification/uart_scoreboard.sv(54) @ 14595000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x18 Actual=0x18
+UVM_INFO verification/uart_sequence.sv(33) @ 14630000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x16
+UVM_INFO verification/uart_driver.sv(46) @ 14650000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x16
+UVM_INFO verification/uart_monitor.sv(33) @ 16215000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x16
+UVM_INFO verification/uart_scoreboard.sv(54) @ 16215000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x16 Actual=0x16
+UVM_INFO verification/uart_sequence.sv(33) @ 16250000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x6b
+UVM_INFO verification/uart_driver.sv(46) @ 16270000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x6b
+UVM_INFO verification/uart_monitor.sv(33) @ 17835000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x6b
+UVM_INFO verification/uart_scoreboard.sv(54) @ 17835000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x6b Actual=0x6b
+UVM_INFO verification/uart_sequence.sv(33) @ 17870000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x9e
+UVM_INFO verification/uart_driver.sv(46) @ 17890000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x9e
+UVM_INFO verification/uart_monitor.sv(33) @ 19455000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x9e
+UVM_INFO verification/uart_scoreboard.sv(54) @ 19455000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x9e Actual=0x9e
+UVM_INFO verification/uart_sequence.sv(33) @ 19490000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x3b
+UVM_INFO verification/uart_driver.sv(46) @ 19510000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x3b
+UVM_INFO verification/uart_monitor.sv(33) @ 21075000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x3b
+UVM_INFO verification/uart_scoreboard.sv(54) @ 21075000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x3b Actual=0x3b
+UVM_INFO verification/uart_sequence.sv(33) @ 21110000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xdf
+UVM_INFO verification/uart_driver.sv(46) @ 21130000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xdf
+UVM_INFO verification/uart_monitor.sv(33) @ 22695000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xdf
+UVM_INFO verification/uart_scoreboard.sv(54) @ 22695000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xdf Actual=0xdf
+UVM_INFO verification/uart_sequence.sv(33) @ 22730000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x66
+UVM_INFO verification/uart_driver.sv(46) @ 22750000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x66
+UVM_INFO verification/uart_monitor.sv(33) @ 24315000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x66
+UVM_INFO verification/uart_scoreboard.sv(54) @ 24315000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x66 Actual=0x66
+UVM_INFO verification/uart_sequence.sv(33) @ 24350000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x23
+UVM_INFO verification/uart_driver.sv(46) @ 24370000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x23
+UVM_INFO verification/uart_monitor.sv(33) @ 25935000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x23
+UVM_INFO verification/uart_scoreboard.sv(54) @ 25935000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x23 Actual=0x23
+UVM_INFO verification/uart_sequence.sv(33) @ 25970000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xbb
+UVM_INFO verification/uart_driver.sv(46) @ 25990000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xbb
+UVM_INFO verification/uart_monitor.sv(33) @ 27555000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xbb
+UVM_INFO verification/uart_scoreboard.sv(54) @ 27555000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xbb Actual=0xbb
+UVM_INFO verification/uart_sequence.sv(33) @ 27590000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0x69
+UVM_INFO verification/uart_driver.sv(46) @ 27610000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0x69
+UVM_INFO verification/uart_monitor.sv(33) @ 29175000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0x69
+UVM_INFO verification/uart_scoreboard.sv(54) @ 29175000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0x69 Actual=0x69
+UVM_INFO verification/uart_sequence.sv(33) @ 29210000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xa1
+UVM_INFO verification/uart_driver.sv(46) @ 29230000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xa1
+UVM_INFO verification/uart_monitor.sv(33) @ 30795000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xa1
+UVM_INFO verification/uart_scoreboard.sv(54) @ 30795000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xa1 Actual=0xa1
+UVM_INFO verification/uart_sequence.sv(33) @ 30830000: uvm_test_top.env.agent.sequencer@@seq [UART_SEQ] Sending byte: 0xa5
+UVM_INFO verification/uart_driver.sv(46) @ 30850000: uvm_test_top.env.agent.driver [UART_DRV] Transmitting byte: 0xa5
+UVM_INFO verification/uart_monitor.sv(33) @ 32415000: uvm_test_top.env.agent.monitor [UART_MON] Received byte: 0xa5
+UVM_INFO verification/uart_scoreboard.sv(54) @ 32415000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS: Expected=0xa5 Actual=0xa5
+UVM_INFO verification/uart_test.sv(36) @ 32545000: uvm_test_top [UART_TEST] UART UVM sequence completed
+UVM_INFO verification/uart_coverage.sv(55) @ 32545000: uvm_test_top.env.coverage [UART_COV] Total bytes sampled: 20
+UVM_INFO verification/uart_coverage.sv(61) @ 32545000: uvm_test_top.env.coverage [UART_COV] 0x00=1 0xFF=1 low_nibble=2 high_nibble=1
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[0] was HIGH 13 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[1] was HIGH 11 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[2] was HIGH 9 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[3] was HIGH 10 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[4] was HIGH 9 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[5] was HIGH 11 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[6] was HIGH 7 times
+UVM_INFO verification/uart_coverage.sv(67) @ 32545000: uvm_test_top.env.coverage [UART_COV] Bit[7] was HIGH 9 times
+UVM_INFO verification/uart_scoreboard.sv(71) @ 32545000: uvm_test_top.env.scoreboard [SCOREBOARD] PASS=20 FAIL=0
+UVM_INFO verification/uart_scoreboard.sv(80) @ 32545000: uvm_test_top.env.scoreboard [SCOREBOARD] ALL UART CHECKS PASSED
+UVM_INFO /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_report_server.svh(1009) @ 32545000: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :   98
+UVM_WARNING :    2
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[NO_DPI_TSTNAME]     1
+[NO_DPI_USED]     1
+[NO_VISIT_CHECK]     1
+[RNTST]     1
+[SCOREBOARD]    22
+[UART_COV]    10
+[UART_DRV]    20
+[UART_MON]    20
+[UART_SEQ]    20
+[UART_TEST]     2
+[UVM/COMP/NAMECHECK]     1
+[UVM/RELNOTES]     1
+
+- /home/arnav/eda/uvm/1800.2-2020.3.2/src/base/uvm_test_runner.svh:297: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.052 2026-09-05
+- Verilator: $finish at 33us; walltime 0.105 s; speed 309.037 us/s
+- Verilator: cpu 0.059 s on 1 threads; allocated 15 MB

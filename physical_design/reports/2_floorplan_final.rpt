@@ -1,0 +1,176 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 18.36
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+clk period_min = 1.64 fmax = 609.38
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: receiver.rx_sync1$_SDFF_PP1_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: receiver.rx_sync2$_SDFF_PP1_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ receiver.rx_sync1$_SDFF_PP1_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     1    0.00    0.03    0.27    0.27 ^ receiver.rx_sync1$_SDFF_PP1_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                         receiver.rx_sync1 (net)
+                  0.03    0.00    0.27 ^ _638_/B (sky130_fd_sc_hd__or2_2)
+     1    0.00    0.02    0.08    0.36 ^ _638_/X (sky130_fd_sc_hd__or2_2)
+                                         _083_ (net)
+                  0.02    0.00    0.36 ^ receiver.rx_sync2$_SDFF_PP1_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  0.36   data arrival time
+
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                          0.00    0.00   clock reconvergence pessimism
+                                  0.00 ^ receiver.rx_sync2$_SDFF_PP1_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.03   -0.03   library hold time
+                                 -0.03   data required time
+-----------------------------------------------------------------------------
+                                 -0.03   data required time
+                                 -0.36   data arrival time
+-----------------------------------------------------------------------------
+                                  0.39   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: receiver.bit_index[0]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: receiver.data_reg[4]$_SDFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ receiver.bit_index[0]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     8    0.02    0.20    0.40    0.40 ^ receiver.bit_index[0]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                         receiver.bit_index[0] (net)
+                  0.20    0.00    0.40 ^ _342_/A (sky130_fd_sc_hd__inv_1)
+     4    0.01    0.08    0.11    0.51 v _342_/Y (sky130_fd_sc_hd__inv_1)
+                                         _005_ (net)
+                  0.08    0.00    0.51 v _667_/A (sky130_fd_sc_hd__ha_1)
+     6    0.02    0.10    0.27    0.78 v _667_/COUT (sky130_fd_sc_hd__ha_1)
+                                         _007_ (net)
+                  0.10    0.00    0.78 v _429_/B (sky130_fd_sc_hd__nor3b_1)
+     1    0.00    0.15    0.18    0.97 ^ _429_/Y (sky130_fd_sc_hd__nor3b_1)
+                                         _166_ (net)
+                  0.15    0.00    0.97 ^ _430_/B1 (sky130_fd_sc_hd__a21oi_1)
+     2    0.01    0.11    0.08    1.05 v _430_/Y (sky130_fd_sc_hd__a21oi_1)
+                                         _167_ (net)
+                  0.11    0.00    1.05 v _431_/C1 (sky130_fd_sc_hd__a2111oi_2)
+     1    0.00    0.30    0.32    1.37 ^ _431_/Y (sky130_fd_sc_hd__a2111oi_2)
+                                         _168_ (net)
+                  0.30    0.00    1.37 ^ _432_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.00    0.09    0.20    1.57 ^ _432_/Y (sky130_fd_sc_hd__mux2i_1)
+                                         _035_ (net)
+                  0.09    0.00    1.57 ^ receiver.data_reg[4]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  1.57   data arrival time
+
+                  0.00   20.00   20.00   clock clk (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ receiver.data_reg[4]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.07   19.93   library setup time
+                                 19.93   data required time
+-----------------------------------------------------------------------------
+                                 19.93   data required time
+                                 -1.57   data arrival time
+-----------------------------------------------------------------------------
+                                 18.36   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: receiver.bit_index[0]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by clk)
+Endpoint: receiver.data_reg[4]$_SDFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ receiver.bit_index[0]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     8    0.02    0.20    0.40    0.40 ^ receiver.bit_index[0]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                                         receiver.bit_index[0] (net)
+                  0.20    0.00    0.40 ^ _342_/A (sky130_fd_sc_hd__inv_1)
+     4    0.01    0.08    0.11    0.51 v _342_/Y (sky130_fd_sc_hd__inv_1)
+                                         _005_ (net)
+                  0.08    0.00    0.51 v _667_/A (sky130_fd_sc_hd__ha_1)
+     6    0.02    0.10    0.27    0.78 v _667_/COUT (sky130_fd_sc_hd__ha_1)
+                                         _007_ (net)
+                  0.10    0.00    0.78 v _429_/B (sky130_fd_sc_hd__nor3b_1)
+     1    0.00    0.15    0.18    0.97 ^ _429_/Y (sky130_fd_sc_hd__nor3b_1)
+                                         _166_ (net)
+                  0.15    0.00    0.97 ^ _430_/B1 (sky130_fd_sc_hd__a21oi_1)
+     2    0.01    0.11    0.08    1.05 v _430_/Y (sky130_fd_sc_hd__a21oi_1)
+                                         _167_ (net)
+                  0.11    0.00    1.05 v _431_/C1 (sky130_fd_sc_hd__a2111oi_2)
+     1    0.00    0.30    0.32    1.37 ^ _431_/Y (sky130_fd_sc_hd__a2111oi_2)
+                                         _168_ (net)
+                  0.30    0.00    1.37 ^ _432_/S (sky130_fd_sc_hd__mux2i_1)
+     1    0.00    0.09    0.20    1.57 ^ _432_/Y (sky130_fd_sc_hd__mux2i_1)
+                                         _035_ (net)
+                  0.09    0.00    1.57 ^ receiver.data_reg[4]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  1.57   data arrival time
+
+                  0.00   20.00   20.00   clock clk (rise edge)
+                          0.00   20.00   clock network delay (ideal)
+                          0.00   20.00   clock reconvergence pessimism
+                                 20.00 ^ receiver.data_reg[4]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                         -0.07   19.93   library setup time
+                                 19.93   data required time
+-----------------------------------------------------------------------------
+                                 19.93   data required time
+                                 -1.57   data arrival time
+-----------------------------------------------------------------------------
+                                 18.36   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             1.56e-04   9.83e-07   6.15e-10   1.57e-04  96.6%
+Combinational          2.39e-06   3.22e-06   5.29e-10   5.61e-06   3.4%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  1.59e-04   4.20e-06   1.14e-09   1.63e-04 100.0%
+                          97.4%       2.6%       0.0%
